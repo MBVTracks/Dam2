@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<persistence xmlns="http://java.sun.com/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd"
+             version="2.0">
+
+    <persistence-unit name="Persist">
+        <!--Class-->
+        <class>com.example.hospitalcrud.dao.model.Appointment</class>
+        <class>com.example.hospitalcrud.dao.model.Doctor</class>
+        <class>com.example.hospitalcrud.dao.model.Patient</class>
+        <class>com.example.hospitalcrud.dao.model.Credential</class>
+        <class>com.example.hospitalcrud.dao.model.Medication</class>
+        <class>com.example.hospitalcrud.dao.model.MedRecord</class>
+        <class>com.example.hospitalcrud.dao.model.Payment</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://192.168.1.136:3306/WebStore"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect" />
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="thewitcher"/>
+        </properties>
+
+    </persistence-unit>
+</persistence>
