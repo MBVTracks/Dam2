@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<medRecords>
+    <medRecord>
+        <id>1</id>
+        <idPatient>1</idPatient>
+        <doctor>1</doctor>
+        <diagnosis>Diabetes</diagnosis>
+        <medications>
+            <medication>Insulin</medication>
+            <medication>Glyburide</medication>
+        </medications>
+    </medRecord>
+    <medRecord>
+        <id>2</id>
+        <idPatient>1</idPatient>
+        <doctor>1</doctor>
+        <diagnosis>High Blood Pressure</diagnosis>
+        <medications>
+            <medication>Hydrochlorothiazide</medication>
+        </medications>
+    </medRecord>
+    <medRecord>
+        <id>0</id>
+        <idPatient>2</idPatient>
+        <doctor>1</doctor>
+        <medications>
+            <medication>Tylenol</medication>
+        </medications>
+    </medRecord>
+    <medRecord>
+        <id>0</id>
+        <idPatient>0</idPatient>
+        <doctor>0</doctor>
+    </medRecord>
+</medRecords>
