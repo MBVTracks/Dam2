@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>addAlbum</title>
+</head>
+<body>
+    <h1>Add Album</h1>
+    <form th:action="@{/priv/add_album}" method="post">
+        <label for="name">Name:</label>
+        <br>
+        <input type="text" id="name" name="name">
+        <br>
+        <label for="gender">Gender:</label>
+        <br>
+        <input type="text" id="gender" name="gender">
+        <br>
+        <label for="price">Price:</label>
+        <br>
+        <input type="text" id="price" name="price">
+        <br>
+        <input type="submit" value="Add">
+    </form>
+    <br>
+    <br>
+    <form th:action="@{/logout}" method="get">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>

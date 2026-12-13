@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Top Selling Albums 2026</h1>
+    <form th:action="@{/add_album}" method="get">
+        <input type="submit" value="Add">
+    </form>
+    <table border="1px solid black" border-collapse="collapse">
+        <tr th:each="album: ${albums}">
+            <td th:text="${album.name}"></td>
+            <td th:text="${album.gender}"></td>
+            <td th:text="${album.price}"></td>
+            <td>
+                <form th:action="@{/home}" method="post">
+                    <input type="hidden" name="id" th:value="${album.id}">
+                    <input type="submit" value="Delete">
+                </form>
+                <form th:action="@{/edit_album}" method="get">
+                    <input type="hidden" name="id" th:value="${album.id}">
+                    <input type="submit" value="Update">
+                </form>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <br>
+    <form th:action="@{/logout}" method="get">
+        <input type="submit" value="Logout">
+    </form>
+</body>
+</html>

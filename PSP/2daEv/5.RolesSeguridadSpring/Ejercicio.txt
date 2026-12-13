@@ -1,0 +1,9 @@
+
+control errores,
+
+Objetos rest con relaciones 1-n y n-m
+
+Alguna peticion de solo los datos de un usuario
+
+Acceso por roles y con securityContext.
+

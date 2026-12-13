@@ -1,0 +1,91 @@
+scalar Date
+
+type Album {
+    id : ID!
+    name : String!
+    genre : String!
+    price : Float!
+    format : Format!
+    tracks : [Track!]!
+}
+
+type Format {
+    id : ID!
+    type : String!
+    edition : String
+    releaseDate : Date!
+    available: Boolean!
+}
+
+type Track {
+    id: ID!
+    title : String!
+    duration : Int!
+    isSingle : Boolean!
+}
+
+#Consultas que el cliente puede realizar.
+type Query {
+    getAlbums : [Album!]!
+    getAlbumById(id: ID!) : Album
+
+    getFormatByAlbumId(id: ID!) : Format
+
+    getTrackById(id: ID!) : Track
+    getTracksByAlbumId(id: ID!) : [Track!]!
+}
+
+#Datos que el cliente puede modificar.
+type Mutation {
+    addAlbum(album: AlbumInput!) : Album!
+    deleteAlbum(id: ID!) : Boolean
+
+    addTrack(track: TrackInput!, idAlbum : ID!) : Track!
+    deleteTrack(id : ID!) : Boolean
+
+    updateAlbum(album: UpdateAlbumInput!): Album
+    updateFormat(format : UpdateFormatInput!) : Format
+    updateTrack(track : UpdateTrackInput!) : Track
+}
+
+input AlbumInput {
+    name : String!
+    genre : String!
+    price : Float!
+    format : FormatInput
+}
+
+input FormatInput {
+    type : String!
+    edition : String
+    releaseDate : Date!
+    available: Boolean
+}
+
+input TrackInput {
+    title : String!
+    duration : Int!
+    isSingle : Boolean!
+}
+
+input UpdateAlbumInput {
+    id: ID!
+    name: String
+    genre: String
+    price: Float
+}
+
+input UpdateFormatInput {
+    id: ID!
+    type : String!
+    edition : String
+    releaseDate : Date!
+    available: Boolean
+}
+
+input UpdateTrackInput {
+    id: ID!
+    title : String!
+    duration : Int!
+    isSingle : Boolean!
+}

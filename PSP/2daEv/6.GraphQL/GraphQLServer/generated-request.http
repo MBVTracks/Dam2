@@ -1,0 +1,125 @@
+###ALBUMS.
+
+### getAlbums()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "query { getAlbums { id name genre price } }"
+}
+
+###
+
+### getAlbum()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "query { getAlbumById(id: \"1\" ) }"
+}
+
+###
+
+### addAlbum()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { addAlbum(album: { name: \"After Hours\",  genre: \"R&B\" price: 14.72 }) }"
+}
+
+###
+
+### updateAlbum()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { updateAlbum( album: { id: \"2\", name: \"Thriller\", genre: \"Pop\" price: 23.99 }) { id name genre price }}"
+}
+
+###
+
+### deleteAlbum()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteAlbum(id: \"2\") }"
+}
+
+###
+
+###FORMATS.
+
+### getFormatByAlbumId()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "query { getFormatByAlbumId(id: \"1\") }"
+}
+
+###
+
+### updateFormat()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { updateFormat( format: { id: \"1\", type: \"Physical\", edition: \"Standard\", releaseDate: \"2020-03-20\", available: true }) { id type edition releaseDate available }}"
+}
+
+###
+
+### updateAvailability()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { updateAvailability( id: \"1\") { id }}"
+}
+
+###
+
+###TRACKS.
+
+### geTracksBytAlbumId()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "query { getTracksByAlbumId(albumId: \"1\" ) }"
+}
+
+###
+
+### geTrackById()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "query { getTrackById(trackId: \"1\" ) }"
+}
+
+###
+
+### addTrack()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { addTrack(Track: { title: \"Graduation\",  duration: 223 isSingle: false }) }"
+}
+
+###
+
+### deleteAlbum()
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteTrack(id: \"1\") }"
+}
+
+###

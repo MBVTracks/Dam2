@@ -1,0 +1,6 @@
+
+Haz un api rest del objeto que quieras, con relacion 1-N, y N-M
+
+Deja el login, activacion y registro de la practica anterior
+
+Maneja el control de errores con RuntimeException.

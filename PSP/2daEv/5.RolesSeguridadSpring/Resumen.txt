@@ -1,0 +1,31 @@
+
+Vale para esta práctica siguiente tengo que hacer esto: 
+control errores, 
+Objetos rest con relaciones 1-n y n-m 
+Alguna peticion de solo los datos de un usuario 
+Acceso por roles y con securityContext. 
+El control de errores ya lo hice en la anterior, según el resumen del profesor también debería: 
+- Cambiar el control de acceso. 
+- Cambiar el token. 
+- Etc. En su clase ha empezado a explicar los siguientes puntos: 
+- BBDD -> 00:00-04:00 aprox. Aquí muestra un ejemplo de la inserción de usuarios utilizando Hibernate/JPA con sus entidades, etc. 
+En mi práctica anterior no usé BBDD ni JPA y al parecer en este ejemplo el profesor si lo utiliza, ¿Debería implementarlo yo también? 
+- SecurityConfig -> 04:10-12:02 aprox. Aquí muestra un método con authorizeHttpRequest (que parte tiene permisos), la sessionManager y el autheticationProvider, filtros y logout. 
+De aquí pasa a la clase CustomUserDetailService. 
+- CustomUserDetailService -> 12:05-20:06 aprox. En esta clase muestra como saca los roles de los usuarios con el objeto de Spring User.builder().roles(aquí van los roles).build(), 
+aunque también se podrían rellenar con .autorities(). Imagino que los roles será un atributo de clase de User y un campo en la BBDD, ¿verdad?. 
+De aquí salta a la clase dónde está el loginController mostrando el método de Spring .autenticate() que lleva dentro el objeto UsernamePasswordAuthenticationToken(name, password). ¿Esto se uniría con el DAO/Repository? 
+- JwtAuthenticationFilter -> 25:00-44:50 aprox. Se encarga de coger el token. 
+Cuando se usa SecurityContext se le debe añadir el objeto autenticación con el userDetail con los authorities + los roles de los usuarios, para que el token sea válido y se sepa quien está pasando con él metiendo en el SecurityContext la credencial. 
+Todo esto se ejecutaría en memoria. Con todo esto funcionaría las anotaciones como @RollesAllowed, etc que se establecen a su vez con la anotación @EnableWebSecurity y @EnableMethodSecurity. 
+De aquí salta a la clase LoginController y explica que a la hora de crear el token en los .claims() ahora se necesitará el rol del usuario y hay 2 opciones: 
+1. Mandar usuario y cada vez que le venga el token, ir a la BBDD a cargar el usuario. 
+2. Que el rol venga con las authorities metidas. 
+- Ejemplo -> 48:05-51:50 aprox. 
+- Resumen -> 51:50-01:08:24 aprox. 
+control errores, 
+Objetos rest con relaciones 1-n y n-m 
+Alguna peticion de solo los datos de un usuario 
+Acceso por roles y con securityContext. 
+Empezar por el control de errores, seguido del control de acceso, cambio de token, etc. 
+En principio no ha añadido ni el access token ni el refresh token, y tampoco que al hacer logout se revoque el token.
