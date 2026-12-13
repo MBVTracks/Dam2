@@ -1,0 +1,2 @@
+def inicio():
+    return None
