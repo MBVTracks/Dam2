@@ -1,0 +1,14 @@
+
+Room con N-M
+
+PreferenceDataStore
+
+TopBar con boton de navegacion back
+
+BottomBar oculto en el login
+
+Pantalla splash screen
+
+Alguna animacion de algo.
+
+BottomBar que vuelva al principal

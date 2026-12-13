@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">MyApplication!MiguelBarruz</string>
+
+    <!--Login-->
+    <string name="usernameText">username</string>
+    <string name="passwordTex">password</string>
+    <string name="loginButton">Login</string>
+    <string name="noAccount">No account?</string>
+    <string name="title">VaultSound</string>
+
+    <!--Register-->
+    <string name="registerTitle">REGISTER</string>
+    <string name="registerUsername">name</string>
+    <string name="registerPassword">password</string>
+    <string name="registerMail">mail</string>
+
+    <string name="registerButton">Register</string>
+
+    <!--Home-->
+    <string name="homeTitle">HOME</string>
+    <string name="myAlbums">My Albums</string>
+    <string name="addAlbum">Add</string>
+
+    <!--AlbumView-->
+    <string name="albumName">Name</string>
+    <string name="albumGenre">Genre</string>
+    <string name="albumPrice">Price</string>
+
+    <!--AlbumDetalle-->
+    <string name="edit">Save Changes</string>
+    <string name="delete">Delete</string>
+    <string name="add">Add</string>
+    <string name="albumTitleDetail">Detalle</string>
+    <string name="addAlbums">Add Album</string>
+    <string name="editAlbums">Edit Album</string>
+</resources>

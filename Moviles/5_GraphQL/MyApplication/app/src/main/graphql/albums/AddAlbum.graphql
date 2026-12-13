@@ -1,0 +1,15 @@
+mutation AddAlbum($album: AlbumInput!) {
+    addAlbum(album: $album) {
+        id
+        name
+        genre
+        price
+        format {
+            id
+            type
+            edition
+            releaseDate
+            available
+        }
+    }
+}

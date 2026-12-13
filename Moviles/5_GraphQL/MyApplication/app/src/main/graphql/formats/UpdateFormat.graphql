@@ -1,0 +1,9 @@
+mutation UpdateFormat($format : UpdateFormatInput!) {
+    updateFormat(format : $format) {
+        id
+        type
+        edition
+        releaseDate
+        available
+    }
+}

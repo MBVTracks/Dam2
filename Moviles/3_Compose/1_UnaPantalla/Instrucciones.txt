@@ -1,0 +1,4 @@
+
+Hacer la pantalla del examen, en portrait y landscape
+
+sumando resultados con los botones y al editar que salga restando.

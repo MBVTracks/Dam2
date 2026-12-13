@@ -1,0 +1,8 @@
+mutation UpdateAlbum($album: UpdateAlbumInput!) {
+    updateAlbum(album: $album) {
+        id
+        name
+        genre
+        price
+    }
+}

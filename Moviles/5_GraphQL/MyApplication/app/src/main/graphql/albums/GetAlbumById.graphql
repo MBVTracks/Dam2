@@ -1,0 +1,21 @@
+query GetAlbumById($id : ID!) {
+    getAlbumById(id: $id) {
+        id
+        name
+        genre
+        price
+        format {
+            id
+            type
+            edition
+            releaseDate
+            available
+        }
+        tracks {
+            id
+            title
+            duration
+            isSingle
+        }
+    }
+}

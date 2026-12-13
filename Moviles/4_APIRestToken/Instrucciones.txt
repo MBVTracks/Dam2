@@ -1,0 +1,5 @@
+
+cliente rest de la primera practica de PSP con access y refresh token.
+
+(Necesario servidor REST de PSP).
+

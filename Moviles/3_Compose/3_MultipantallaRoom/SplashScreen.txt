@@ -1,0 +1,4 @@
+
+
+[TUTORIAL] SPLASH screen API en KOTLIN - Con ANIMACIONES en ANDROID 12 - DESDE CERO - ANDROID STUDIO:
+	- https://www.youtube.com/watch?v=vkWZIuB4RZA

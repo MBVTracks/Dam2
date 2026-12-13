@@ -1,0 +1,8 @@
+
+App de compose con varias pantallas. 
+
+tirando del api de acceso a datos del año pasado, https://informatica.iesquevedo.es/marcas
+
+Con navegacion, 
+
+Con bottombar

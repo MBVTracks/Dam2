@@ -1,0 +1,8 @@
+mutation AddTrack($track : TrackInput!, $idAlbum : ID!) {
+    addTrack(track: $track, idAlbum: $idAlbum) {
+        id
+        title
+        duration
+        isSingle
+    }
+}

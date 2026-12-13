@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <activity
+        android:id="@+id/homeActivity"
+        android:name="com.example.myapplication.ui.home.HomeActivity"
+        android:label="HomeActivity" />
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.myapplication.ui.fragments.home.HomeFragment"
+        android:label="HomeFragment" >
+        <action
+            android:id="@+id/action_homeFragment_to_detalleFragment"
+            app:destination="@id/detalleFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_addAlbumFragment"
+            app:destination="@id/addAlbumFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/detalleFragment"
+        android:name="com.example.myapplication.ui.fragments.detalle.DetalleFragment"
+        android:label="DetalleFragment" >
+    <argument
+        android:name="album"
+        app:argType="com.example.myapplication.domain.model.Album" />
+    <argument
+        android:name="isNew"
+        app:argType="boolean" />
+        <action
+            android:id="@+id/action_detalleFragment_to_editAlbumFragment"
+            app:destination="@id/editAlbumFragment" />
+        <action
+            android:id="@+id/action_detalleFragment_to_editFormatFragment"
+            app:destination="@id/editFormatFragment" />
+        <action
+            android:id="@+id/action_detalleFragment_to_editTracksFragment"
+            app:destination="@id/editTracksFragment" />
+        <action
+            android:id="@+id/action_detalleFragment_to_addTrackFragment"
+            app:destination="@id/addTrackFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/editAlbumFragment"
+        android:name="com.example.myapplication.ui.fragments.edits.album.EditAlbumFragment"
+        android:label="EditAlbumFragment">
+        <argument
+            android:name="albumId"
+            app:argType="integer"/>
+    </fragment>
+    <fragment
+        android:id="@+id/editFormatFragment"
+        android:name="com.example.myapplication.ui.fragments.edits.format.EditFormatFragment"
+        android:label="EditFormatFragment" >
+        <argument
+            android:name="albumId"
+            app:argType="integer" />
+    </fragment>
+    <fragment
+        android:id="@+id/editTracksFragment"
+        android:name="com.example.myapplication.ui.fragments.edits.tracks.EditTracksFragment"
+        android:label="EditTracksFragment" >
+        <argument
+            android:name="albumId"
+            app:argType="integer" />
+        <argument
+            android:name="trackId"
+            app:argType="integer" />
+    </fragment>
+    <fragment
+        android:id="@+id/addAlbumFragment"
+        android:name="com.example.myapplication.ui.fragments.adds.album.AddAlbumFragment"
+        android:label="AddAlbumFragment" >
+    </fragment>
+    <fragment
+        android:id="@+id/addTrackFragment"
+        android:name="com.example.myapplication.ui.fragments.adds.track.AddTrackFragment"
+        android:label="AddTrackFragment">
+        <argument
+            android:name="albumId"
+            app:argType="integer" />
+    </fragment>
+</navigation>

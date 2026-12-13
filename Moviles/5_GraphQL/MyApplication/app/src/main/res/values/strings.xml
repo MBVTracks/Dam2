@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">MyApplication</string>
+
+    <!--Home-->
+    <string name="homeTitle">HOME</string>
+    <string name="myAlbums">My Albums</string>
+
+    <!--AlbumView-->
+    <string name="albumName">Name</string>
+    <string name="albumGenre">Genre</string>
+    <string name="albumPrice">Price</string>
+
+    <!--TrackView-->
+    <string name="trackTitle">Title</string>
+    <string name="trackDuration">Duration</string>
+    <string name="trackSingle">Single</string>
+
+    <!--AlbumDetalle-->
+    <string name="albumTitle">Title</string>
+    <string name="genre">Genre</string>
+    <string name="dollar">$</string>
+    <string name="format">Format</string>
+    <string name="tracks">Tracks</string>
+    <string name="deleteAlbum">Delete Album</string>
+    <string name="editFormatDetail">Edit</string>
+
+    <!--EditAlbum-->
+    <string name="editAlbum">Edit Album</string>
+
+    <!--EditFormat-->
+    <string name="editFormat">Format</string>
+    <string name="formatType">Format Type</string>
+
+    <!--EditTrack-->
+    <string name="editTrack">Edit Track</string>
+    <string name="duration">Duration</string>
+    <string name="deleteSong">Delete Song</string>
+
+    <!--AddAlbum-->
+    <string name="newAlbum">New Album</string>
+    <string name="albumInfo">Album Information:</string>
+    <string name="formatInfo">Format Information:</string>
+    <string name="type">Type</string>
+    <string name="formatEdition">Edition</string>
+
+    <!--AddTrack-->
+    <string name="newTrack">New Track</string>
+    <string name="trackInfo">Track Information:</string>
+    <string name="seconds">Seconds</string>
+
+    <!--FormatTypes-->
+    <string-array name="format_types">
+        <item>Vinyl</item>
+        <item>CD</item>
+        <item>Digital</item>
+    </string-array>
+
+    <!--Commons-->
+    <string name="minutes">Minutes</string>
+    <string name="edition">Edition</string>
+    <string name="releaseDate">Release Date</string>
+    <string name="available">Available</string>
+    <string name="single">Single: </string>
+    <string name="edit">Save Changes</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+
+</resources>

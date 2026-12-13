@@ -1,0 +1,8 @@
+mutation UpdateTrack($track : UpdateTrackInput!) {
+    updateTrack(track: $track) {
+        id
+        title
+        duration
+        isSingle
+    }
+}

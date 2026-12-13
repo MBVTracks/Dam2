@@ -1,0 +1,21 @@
+query GetAlbums {
+    getAlbums {
+        id
+        name
+        genre
+        price
+        format {
+            id
+            type
+            edition
+            releaseDate
+            available
+        }
+        tracks {
+            id
+            title
+            duration
+            isSingle
+        }
+    }
+}
