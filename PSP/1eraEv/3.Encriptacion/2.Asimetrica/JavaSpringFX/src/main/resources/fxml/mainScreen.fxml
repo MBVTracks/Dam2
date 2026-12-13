@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane fx:id="pane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="524.0" prefWidth="751.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
+    <Pane layoutX="14.0" layoutY="14.0" prefHeight="159.0" prefWidth="363.0">
+        <Button fx:id="login" layoutX="238.0" layoutY="80.0" mnemonicParsing="false" onAction="#login" text="Log In" />
+        <Button fx:id="register" layoutX="52.0" layoutY="80.0" mnemonicParsing="false" onAction="#userRegister" text="Registrar" />
+        <TextField fx:id="userRegister" alignment="CENTER" layoutX="19.0" layoutY="14.0" promptText="Nombre" />
+        <PasswordField fx:id="passwordRegister" alignment="CENTER" layoutX="19.0" layoutY="48.0" promptText="Contraseña" />
+        <TextField fx:id="userLog" alignment="CENTER" layoutX="198.0" layoutY="14.0" promptText="Nombre" />
+        <PasswordField fx:id="passwordLog" alignment="CENTER" layoutX="198.0" layoutY="48.0" promptText="Contraseña" />
+    </Pane>
+    <Pane layoutX="14.0" layoutY="231.0" prefHeight="136.0" prefWidth="363.0">
+        <Button fx:id="createGroup" layoutX="48.0" layoutY="106.0" mnemonicParsing="false" onAction="#createGroup" text="Crear Grupo" />
+        <Button fx:id="enterToGroup" layoutX="207.0" layoutY="106.0" mnemonicParsing="false" onAction="#enterToGroup" text="Entrar en Grupo" />
+        <TextField fx:id="createGroupName" alignment="CENTER" layoutX="14.0" layoutY="14.0" promptText="Nombre" />
+        <PasswordField fx:id="createGroupPassword" alignment="CENTER" layoutX="14.0" layoutY="49.0" promptText="Contraseña" />
+        <TextField fx:id="addGroupName" alignment="CENTER" layoutX="183.0" layoutY="14.0" promptText="Nombre" />
+        <PasswordField fx:id="addGroupPassword" alignment="CENTER" layoutX="183.0" layoutY="49.0" promptText="Contraseña" />
+      <RadioButton fx:id="publicGroup" layoutX="18.0" layoutY="80.0" mnemonicParsing="false" text="Público" />
+      <RadioButton fx:id="privateGroup" layoutX="98.0" layoutY="80.0" mnemonicParsing="false" text="Privado" />
+    </Pane>
+    <Pane layoutX="14.0" layoutY="373.0" prefHeight="91.0" prefWidth="363.0">
+        <Button fx:id="addUserToGroup" layoutX="127.0" layoutY="52.0" mnemonicParsing="false" onAction="#addUserToGroup" text="Añadir Usuario" />
+        <TextField fx:id="addUserToGroupName" alignment="CENTER" layoutX="94.0" layoutY="14.0" promptText="Nombre" />
+    </Pane>
+    <ListView fx:id="groupsByUser" layoutX="386.0" layoutY="35.0" prefHeight="136.0" prefWidth="249.0" />
+    <ListView fx:id="messagesByGroup" layoutX="386.0" layoutY="229.0" prefHeight="178.0" prefWidth="162.0" />
+    <Button fx:id="addMessage" layoutX="615.0" layoutY="274.0" mnemonicParsing="false" onAction="#addMessageToGroup" text="Add Message" />
+    <TextField fx:id="createMessage" alignment="CENTER" layoutX="584.0" layoutY="229.0" promptText="Mensaje" />
+    <Label layoutX="461.0" layoutY="14.0" text="Mis Grupos" />
+    <Label layoutX="436.0" layoutY="207.0" text="Mensajes" />
+    <Label fx:id="messageScreen" layoutX="17.0" layoutY="177.0" prefHeight="41.0" prefWidth="357.0" />
+</AnchorPane>

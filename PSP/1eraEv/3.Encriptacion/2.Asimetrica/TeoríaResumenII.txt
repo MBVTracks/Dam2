@@ -1,0 +1,112 @@
+	CIFRADO AES.
+
+	1. Conceptos Básicos.
+	- Bouncy Castle: Librería de seguridad adicional para Java, que actúa como proveedor de algoritmos y 
+utilidades criptográficas.
+	- Cifrado asimétrico:
+- Consiste en generar un par de claves (pública y privada) y certificar la clave pública mediante un certificado digital (CA).
+- Un usuario posee su clave privada para identificarse y firmar. La aplicación puede actuar como su propia Autoridad Certificadora (CA) para emitir certificados 
+a los usuarios.
+- Codificación de claves:
+	- PKCS8 -> Formato para la clave privada.
+	- X.509 -> Formato para la clave pública.
+- Certificar una clave pública es asociar esta a un usuario mediante un certificado firmado por la CA.
+- Algoritmos para la creación de las claves:
+	- RSA -> Soportado por Java nativamente.
+	- EC (Eliptic Curve) -> Más moderno y eficiente, requiere añadir un proveedor de BouncyCastle.
+- Para crear certificados:
+	- El proveedor, debe inicializarse una sola vez, en un bloque estático del método main de SpringBoot o en una clase de configuración.
+	- Una CA (Certificate Authority) es una entidad de confianza que emite certificados para verificar entidades (sitios web, correos, empresas o personas).
+	- Función de las claves:
+		- Clave pública -> Cifra datos y verifica firmas.
+		- Clave privada -> Descifra datos y firma (mediante hasheo).
+	- Proceso de firma:
+		1. Se obtiene el hash de un documento.
+		2. Se cifra ese hash con la clave privada (firma digital).
+		3. Para verificar, se hashea el documento recibido, se descifra la firma con la clave pública y se comparan los hashes.
+	- Un certificado puede ser autofirmado con la clave privada de la propia entidad (por ejemplo, la propia app).
+	- La app debe tener su propio par de claves y usarlas para firmar los certificados de los usuarios nuevos.
+
+	2. KeyStore y Gestión de Claves.
+- Almacena las claves en formato JKS (Java KeyStore).
+- Está protegido por una contraseña global. Cada clave privada interna dentro de ese KeyStore también tiene su propia contraseña.
+- La contraseña del KeyStore la posee la propia aplicación y esta se debe guardar en un archivo (por ejemplo en el .properties).
+- El KeyStore contendrá todas las claves públicas y privadas de cada usuario, así como las claves de la propia app.
+- Proceso de login con claves:
+	- En vez de validar la BBDD, se usa el nombre y la contraseña del usuario para acceder a su clave privada dentro del KeyStore.
+	- La clave pública del usuario ha sido previamente certificada por la propia app (CA interna).
+- Gestión del KeyStore:
+	- Las claves de la app se generan con la contraseña global del KeyStore (.properties) antes de iniciar la aplicación.
+	- Crear KeyStore -> Clase BouncyCastleCertificateBuilder.
+	- Cargar claves desde KeyStore -> Clase LoadKeysFromKeyStore.
+	- Funcionalidad de la app: addUser, getPublicKey, getPrivateKey.
+
+
+	- Resumen:
+- Para trabajar con claves públicas/privadas, se usa un KeyStore.
+- Funcionalidad para meter usuarios en la aplicación del KeyStore (hacer login) además sacar clave púbica/privada de ese KeyStore.
+- Como crear claves:
+	- Método main de la clase BouncyCastleCertificate.
+	- Código igual, lo único que cambia es en generateSelfSignedCertificate, dónde se debe firmar con la clave privada del servidor, se añade otro parámetro y al firmar se usa la clave del servidor.
+	- Ejemplo: Añadir usuario -> "dame clave privada de alguien, dame clave pública de alguien".
+	- El método main es equivalente a login por que genera un par de claves y las mete en el KeyStore (login o registro?).
+- Se debe tener funcionalidad para:
+	- Alta de usuarios -> Generar sus claves, crear certificado firmado por la app y almacenar todo en el KeyStore.
+	- Login -> Verificar credenciales recuperando la clave privada mediante el alias y la contraseña del usuario.
+	- Obtener claves -> Pública y privada de usuarios y de la propia app.
+- Para crear claves en el método generateSelfSignedCertificate de la clase BouncyCastleCertificateBuilder se debe firmar con la clave privada de la app
+(la CA interna) que debe haberse generado previamente.
+- La contraseña del KeyStore se debe almacenar en el fichero .properties.
+- Para crear el archivo .jks (KeyStore) con las claves y certificados se utiliza la clase BouncyCastleCertificateBuilder. Esta clase crea el archivo .jks, genera el certificado y lo mete dentro del KeyStore, que viene siendo un almacén.
+- La clase LoadKeysFromKeyStore se usa para extraer las claves públicas y privadas, tanto de los usuarios como de la propia app.
+- El método main de la clase BouncyCastleCertificateBuilder se debe ejecutar antes de iniciar la app (para generar el KeyStore inicial).
+- La clase LoadKeysFromKeyStore, se debe implementar dentro de la propia app para funciones como login o recuperación de claves.
+- Una vez configurado todo lo anterior, se pasaría a implementar funciones de firma, verificación y cifrado.
+
+
+Actividad:
+- Registro y login con certificados. Creando KeyStore.
+- Funcionalidad de longin, coger pública y privada del KeyStore.
+- Se usan en los grupos privados. Si se quiere mandar un mensaje asimétrico, se puede coger la clave pública de cada usuario, cifrar y mandarlo o se puede cifrar simétricamente con una clave aleatoria. Posteriormente se cifra esta clave asimetricamente con
+la clave pública de cada usuario.
+- Mandar mensaje privado.
+	1. Generar clave simétrica aleatoria.
+	2. Cifrar mensaje con clave simetrica aleatoria (Ejemplo de clave simetrica en la clase MainAesTestIVRandomMAC).
+	3. Cifrar asimetricamente con la clave pública de cada usuario, la clave simétrica generada. La BBDD cambia, ahora los mensajes privados tiene que tener los usuarios que pueden ver el mensaje y por cada usuario tiene que haber su cifrado de la clave simetrica asi como
+	saber de quien es ese cifrado.	
+- Ver mensaje privados (Alreves de los 3 puntos anteriores).
+- Certificar mensaje. Comprobar firma del mensaje.
+
+
+EXTRA: 
+- Conseguir que un usuario para ver sus mensajes de grupos públicos no tenga que poner la contraseña. Solo la pondrá cuando se va a añadir al grupo.
+
+
+TIPS:
+- Hacer la clase mensaje con más campos.
+- La clave de la app se encuentra en un .properties.
+- Funcionalidad: añadir usuarios al KeyStore (generar pública/privada).
+- Funcionalidad: pedir clave pública/privada de un usuario.
+- GenerateSelfSignedCertificate -> Parámetro dónde va la clave pública del servidor para hacer la autofirma.
+- Clase main de BouncyCastleCertified viene siendo el register para las claves de los usuarios.
+
+Ejemplo de creación de claves y certificado para un usuario en el minuto 47:40 aprox.
+
+PRUEBAS.
+(Para dudas de pruebas ver vídeos antiguos).
+	- JUnit y Mockito.
+	- Parte gráfica (opcional y sencillo).
+	- @Injectmocks, @Mock, given/when/then...
+	- Probar lógica de negocio.
+	- DAO -> Ejemplo: Comprobar que si un usuario se ha añadido, en el fichero, esté el usario (con fichero .JSON más sencillo).
+	- DAO -> Necesario ficheros a parte para cada prueba?
+	- Parte de test/resources/config. Es posible que se deba cambiar para cada prueba?
+
+Test en DAO: 
+- Al añadir un usuario, comprobar en el fichero que está el usuario.
+- Si es .JSON, se trata de después de añadir en el DAO, ir al fichero con un código de .JSON y acceder al fichero para comprobar que está el usuario añadido.
+- Para el DAO se necesitan ficheros a parte. No valen ficheros normales, ejemplo: añadir usuario pero la próxima prueba ese usuario no debe estar añadido.
+- BBDD según el estado que se quiera probar. Ficheros a parte con BBDD a parte de prueba cargada con lo que se necesite para cada prueba.
+- Ficheros de datos con dirección en el .properties. En la parte src/test/recursos, se cambia el config, se puede cambiar el fichero para hacer test desde otro fichero. 
+Pero como tiene que ser distinto para cada prueba puede ser que se tenga que estar cambiando para dentro de cada prueba o directamente que el fichero este vacío y al querer hacer un get en el Before añadir fichero.
+Pero siempre tiene que pasar lo mismo, que esté en el mismo estado.

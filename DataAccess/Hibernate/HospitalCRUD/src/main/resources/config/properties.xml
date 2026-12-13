@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <comment>XML file</comment>
+    <entry key="pathFilePatients">data/patients.csv</entry>
+    <entry key="pathFileDoctors">data/doctors.csv</entry>
+    <entry key="pathMedRecords">data/medRecords.xml</entry>
+
+    <entry key="nextIdPatient">5</entry>
+    <entry key="nextIdDoctor">5</entry>
+    <entry key="nextIdMedRecord">7</entry>
+
+    <entry key="Driver">com.mysql.cj.jdbc.Driver</entry>
+    <entry key="urlDB">jdbc:mysql://192.168.1.136:3306/WebStore</entry>
+    <entry key="user_name">root</entry>
+    <entry key="password">thewitcher</entry>
+</properties>

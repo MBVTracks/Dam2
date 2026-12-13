@@ -1,0 +1,78 @@
+
+1. Conceptos Básicos.
+	- Bouncy Castle: librería de seguridad adicional para Java, proveedor de algoritmos y utilidades criptográficas.
+	- Cifrado asimétrico:
+		Par de claves (pública y privada).
+		Clave pública → cifra datos y verifica firmas.
+		Clave privada → descifra y firma (mediante hash).
+		Certificados digitales (X.509) para asociar una clave pública a una identidad (usuario).
+		Certificados pueden estar autofirmados o firmados por una Autoridad Certificadora (CA).
+	- Codificación:
+		PKCS#8 → formato de clave privada.
+		X.509 → formato de clave pública.
+	- Algoritmos:
+		RSA (nativo en Java).
+		EC (más eficiente, requiere BouncyCastle).
+2. KeyStore y Gestión de Claves.
+	- KeyStore (JKS):
+		Almacén seguro de claves y certificados.
+		Protegido por contraseña global (almacenada en .properties).
+		Cada clave privada también tiene su propia contraseña.
+	- Contenido del KeyStore:
+		Par de claves de la aplicación (CA interna).
+		Pares de claves de cada usuario registrado.
+		Certificados asociados.
+	- Flujo de trabajo con el KeyStore:
+		1. Creación inicial:
+			Clase BouncyCastleCertificateBuilder.
+			Genera claves de la app y crea el archivo .jks.
+			Se ejecuta una vez antes de arrancar la app.
+		2. Alta de usuarios:	
+			Generar par de claves (pública/privada) para el usuario.
+			Crear certificado firmado por la clave privada de la app (CA).
+			Guardar todo en el KeyStore.
+		3. Login:
+			Validar usuario recuperando su clave privada desde el KeyStore con alias + contraseña.	
+		4. Obtención de claves:
+			Clase LoadKeysFromKeyStore.
+			Permite obtener la clave pública y privada de la app o de cualquier usuario.
+3. Funcionalidad de la Aplicación
+	- Registro de usuario:
+		Generar claves (RSA o EC).
+		Crear certificado firmado por la aplicación (CA interna).
+		Guardar en el KeyStore bajo alias = nombreUsuario.
+	- Login de usuario:
+		Acceder a la clave privada mediante alias + contraseña en el KeyStore.
+	- Mensajería:
+		Mensajes públicos → sin cifrado complejo (opcional clave simétrica compartida).
+	- Mensajes privados:
+		1. Generar clave simétrica aleatoria (AES).
+		2. Cifrar mensaje con esa clave simétrica.
+		3. Cifrar la clave simétrica con la clave pública de cada destinatario.
+		4. Guardar en BBDD: mensaje + clave simétrica cifrada por cada destinatario.
+	- Lectura de mensaje privado:
+		1. Recuperar clave simétrica cifrada que corresponde al usuario.
+		2. Descifrarla con su clave privada.
+		3. Usar la clave simétrica para descifrar el mensaje.
+	- Firma y verificación:
+		Firma: hash del mensaje + cifrado con clave privada del emisor.
+		Verificación: hash del mensaje recibido = descifrado con la clave pública del emisor.
+4. Organización de Clases
+	- BouncyCastleCertificateBuilder:
+		Crear y firmar certificados.
+		Crear el KeyStore inicial (con la clave de la app).
+	- LoadKeysFromKeyStore:
+		Cargar claves (públicas/privadas) desde el KeyStore.
+	- UserDAO o UserService:
+		registerUser(String user, String pass) → genera par de claves, certificado, guarda en KeyStore.
+		login(String user, String pass) → obtiene clave privada del KeyStore.
+		getPublicKey(String user) → obtiene clave pública.
+		getPrivateKey(String user, String pass) → obtiene clave privada.
+	- MessageService:
+		- sendPrivateMessage(User from, List<User> to, String message) → implementa el flujo híbrido (AES + RSA).
+		- readPrivateMessage(User user, Message msg) → descifrar y verificar firma.
+5. Resumen
+	- Antes de iniciar la app: ejecutar BouncyCastleCertificateBuilder para crear el KeyStore con la CA interna.
+	- Alta/Login usuarios: gestionado por UserDAO accediendo al KeyStore.
+	- Mensajes privados: híbrido AES (contenido) + RSA (clave simétrica).
+	- Mensajes firmados: clave privada para firmar, clave pública para verificar.

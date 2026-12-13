@@ -1,0 +1,56 @@
+
+Crear claves pública/privada. Certificar clave pública.
+Para la certificación, se depende de la CA (la app certifica las claves de los usuarios).
+
+Claves pública/privada.
+
+	- Ejemplo de creación de claves y cómo manejarlas (codificación, almacenar en fincheros...) en la clase AlmacenarClaves del proyecto javafx.
+	- Ejemplo de como crear claves pública/privada con algoritmos de curva elíptica en la clase EjemploECDSA. Es parecido al ejemplo de la clase anterior,
+sólo que el algoritmo para sacar las claves es más moderno y más recomendable.
+
+Certificado.
+
+	- Ejemplo de como generar un certificado en la clase BouncyCastleCertificateWithBuilder. Se debe añadir siempre un bloque estático una vez en el SpringBoot inicialize.
+	- Se generan claves pública/privada como en el ejemplo de la clase EjemploECDSA, por lo que se podría prescindir de esta clase.
+	- Un certificado es una clave pública con unos campos de identificación más una firma para confirmar la identidad de la clave. Se puede autofirmar por ejemplo,
+como la propia firma de un servidor o una app.
+	- La aplicación tiene que tener su propia clave pública/privada y al entrar un usuario, se le da un certificado firmado por la propia app.
+	- El metodo generateSelfSignedCertificate, se firma con la clave pública del servidor.
+
+KeyStore.
+	
+	- Es un objeto dónde se guardan las claves y certificados.
+	- Se crea en memoria en la clase BouncyCastleCertificateWithBuilder.
+	- Se carga en la clase LoadKeysFromKeyStore.
+	- Funcionalidad: 
+		- Añadir usuario al fichero. 
+		- getClavePublica/privada usuario.
+	- Contraseña del KeyStore en el .properties.
+
+- El método main de la clase BouncyCastleCertificateWithBuilder, se debe ejecutar antes de iniciar la app.
+- Los métodos de la clase LoadKeysFromKeyStore se deben implementar en el código de la aplicación.
+- Resumiendo: la clase BouncyCastleCertificateWithBuilder sirve para el registro de un usuario, mientras
+que la clase LoadKeysFromKeyStore es para el login.
+
+Firma.
+
+	- Clase SignTest.
+	- Se piden claves pública/privada y posteriormente el algoritmo con el que se va a firmar.
+	- Se recibe un array de bits y se pasa a base64.
+
+Cifrar/Descifrar.
+
+	- Clase MainAesTestIVRandomMAC.
+	- Clase CifrarRSAFicheros.
+
+Pruebas.
+
+	- UI (interfaz gráfica), Service y DAO.
+
+Clave simétrica aleatoria.
+
+	- Array de bites con la clase SecureRandom.
+	- Convertir a base64.
+
+
+	
